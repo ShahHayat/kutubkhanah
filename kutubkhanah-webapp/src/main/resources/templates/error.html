@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Something went wrong</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <section class="kk-pagehead kk-grid-bg" style="border-bottom:0" data-lit>
+        <canvas class="kk-aurora" aria-hidden="true"></canvas>
+        <div class="kk-girih" aria-hidden="true"></div>
+        <div class="kk-girih--lit" aria-hidden="true"></div>
+        <div class="kk-pagehead__glow" aria-hidden="true"></div>
+        <div class="kk-container kk-errorpage">
+            <div class="kk-eyebrow kk-rise" th:text="${status != null ? 'Error ' + status : 'Error'}">Error</div>
+            <div class="kk-errorpage__urdu kk-rise" lang="ur" th:text="${status == 404 ? 'یہ صفحہ یہاں نہیں ہے' : 'معاف کیجیے'}">معاف کیجیے</div>
+            <h1 class="kk-display kk-display--l" data-split>
+                <th:block th:if="${status == 404}">This page isn’t <em class="kk-em">on our shelves.</em></th:block>
+                <th:block th:unless="${status == 404}">Something <em class="kk-em">went wrong.</em></th:block>
+            </h1>
+            <p class="kk-hero__lede kk-rise" th:text="${status == 404 ? 'The address may be wrong, or the page has moved. The catalog has everything we carry.' : 'We hit a snag while serving this page. Please try again in a moment.'}">…</p>
+            <div class="kk-hero__ctas kk-rise">
+                <a class="kk-btn" href="/products" data-magnetic>Browse the catalog</a>
+                <a class="kk-ghost" href="/" data-magnetic>Back home</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
